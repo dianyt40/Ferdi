@@ -24,7 +24,20 @@ Salinan dari `vendor/`, otomatis dimuat oleh Claude Code saat bekerja di repo in
   `frontend-patterns`, `backend-patterns`, `verification-loop`, `search-first`, `codebase-onboarding`,
   `python-patterns`, `typescript-patterns`, `react-patterns`, `database-migrations`, `docker-patterns`, `error-handling`
 
-gstack belum diaktifkan: skill-nya butuh `./setup` (build dengan Bun) dan memanggil binary di
-`~/.claude/skills/gstack/bin`, jadi tidak jalan kalau hanya disalin. Lihat `vendor/gstack/README.md`.
+## gstack (otomatis terpasang)
+
+`.claude/settings.json` punya hook `SessionStart` yang menjalankan `scripts/install-gstack.sh`.
+Script ini menyalin `vendor/gstack` ke `~/.claude/skills/gstack` lalu menjalankan `./setup`
+(paket Core-10: `/office-hours`, `/autoplan`, `/plan-ceo-review`, `/plan-eng-review`, `/review`,
+`/qa`, `/gstack-ship`, `/careful`, `/freeze`, `/unfreeze`, plus `/gstack-upgrade`).
+Kalau versi yang sama sudah terpasang, langkah ini dilewati.
+
+- Butuh [Bun](https://bun.sh/) 1.4.2+. Tanpa Bun, pemasangan dilewati.
+- Chromium tidak dipasang (`--no-browser`). Skill yang memakai browser (`/qa`, `/browse`, dll.)
+  baru bisa dipakai setelah `cd ~/.claude/skills/gstack && ./setup` dijalankan tanpa flag itu.
+- `setup` gstack menambahkan hook global di `~/.claude/settings.json` (penjaga perintah berbahaya
+  seperti `rm -rf`/force-push, dan pembersih timeline). Matikan dengan `./setup --no-destructive-guard`
+  atau lihat `vendor/gstack/docs/uninstall.md`.
+- Paket tambahan: `~/.claude/skills/gstack/setup --pack design` (atau `--pack full`).
 
 Untuk menambah skill lain: salin foldernya (yang berisi `SKILL.md`) ke `.claude/skills/`.
