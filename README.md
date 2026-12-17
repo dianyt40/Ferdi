@@ -12,6 +12,7 @@ Kumpulan toolkit/skill pihak ketiga yang disimpan di folder `vendor/`:
 | `vendor/andrej-karpathy-skills` | Andrej Karpathy skills |
 | `vendor/caveman` | caveman |
 | `vendor/claude-mem` | claude-mem |
+| `vendor/claude-code` | Repo publik Claude Code (referensi saja; mod-nya sudah bawaan Claude Code, plugin-nya ada di repo lain) |
 
 Setiap folder adalah salinan utuh dari arsip ZIP aslinya. Lihat `README.md` /
 `INSTALL.md` di masing-masing folder untuk cara instalasinya.
