@@ -33,8 +33,10 @@ Script ini menyalin `vendor/gstack` ke `~/.claude/skills/gstack` lalu menjalanka
 Kalau versi yang sama sudah terpasang, langkah ini dilewati.
 
 - Butuh [Bun](https://bun.sh/) 1.4.2+. Tanpa Bun, pemasangan dilewati.
-- Chromium tidak dipasang (`--no-browser`). Skill yang memakai browser (`/qa`, `/browse`, dll.)
-  baru bisa dipakai setelah `cd ~/.claude/skills/gstack && ./setup` dijalankan tanpa flag itu.
+- Chromium milik gstack (sekitar 126 MiB) dipasang sesudahnya untuk skill yang memakai browser
+  (`/qa`, `/browse`, `/design-review`, ...). Kalau unduhannya gagal, skill lain tetap terpasang,
+  sesi menampilkan peringatan, dan pemasangan dicoba lagi di sesi berikutnya.
+  Sesi cloud baru butuh sekitar 16 detik untuk semuanya. Log: `~/.claude/gstack-install.log`.
 - `setup` gstack menambahkan hook global di `~/.claude/settings.json` (penjaga perintah berbahaya
   seperti `rm -rf`/force-push, dan pembersih timeline). Matikan dengan `./setup --no-destructive-guard`
   atau lihat `vendor/gstack/docs/uninstall.md`.
