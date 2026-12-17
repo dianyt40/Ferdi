@@ -12,6 +12,7 @@ Kumpulan toolkit/skill pihak ketiga yang disimpan di folder `vendor/`:
 | `vendor/andrej-karpathy-skills` | Andrej Karpathy skills |
 | `vendor/caveman` | caveman |
 | `vendor/claude-mem` | claude-mem |
+| `vendor/claude-plugins-official` | 5 plugin resmi Anthropic pilihan (security-guidance, feature-dev, plugin-dev, hookify, ralph-loop) |
 | `vendor/claude-code` | Repo publik Claude Code (referensi saja; mod-nya sudah bawaan Claude Code, plugin-nya ada di repo lain) |
 
 Setiap folder adalah salinan utuh dari arsip ZIP aslinya. Lihat `README.md` /
@@ -51,6 +52,25 @@ Kalau versi yang sama sudah terpasang, langkah ini dilewati.
   seperti `rm -rf`/force-push, dan pembersih timeline). Matikan dengan `./setup --no-destructive-guard`
   atau lihat `vendor/gstack/docs/uninstall.md`.
 - Paket tambahan: `~/.claude/skills/gstack/setup --pack design` (atau `--pack full`).
+
+## Plugin resmi Anthropic (aktif)
+
+Diambil dari `anthropics/claude-plugins-official` (lihat `vendor/claude-plugins-official/SOURCE.md`).
+Dipasang langsung ke `.claude/` (bukan lewat sistem plugin, yang tidak berjalan otomatis di sesi cloud):
+
+- **feature-dev**: `/feature-dev`, agent `code-explorer`, `code-architect`, `code-reviewer`.
+- **plugin-dev**: `/create-plugin`, agent `plugin-validator`, `agent-creator`, `skill-reviewer`, dan 7 skill
+  (`plugin-structure`, `hook-development`, `skill-development`, `command-development`, `agent-development`,
+  `mcp-integration`, `plugin-settings`).
+- **hookify**: `/hookify`, `/hookify-list`, `/hookify-configure`, `/hookify-help`, skill `writing-hookify-rules`,
+  agent `conversation-analyzer`. Aturan disimpan di `.claude/hookify.*.local.md`. Hook-nya selalu aktif
+  tapi tidak melakukan apa-apa sebelum ada aturan.
+- **ralph-loop**: `/ralph-loop`, `/cancel-ralph`, `/ralph-loop-help`. Stop hook-nya hanya bekerja saat loop aktif.
+- **security-guidance** (hook, selalu aktif): peringatan pola berbahaya setiap kali file diedit, dan review
+  keamanan dengan LLM di latar belakang saat Claude berhenti, commit, atau push. Review ini memakai kuota Claude.
+
+Nama perintah hookify dan ralph-loop diberi awalan (`/hookify-list`, bukan `/hookify:list`) supaya
+`help`, `list`, dan `configure` tidak bentrok dengan perintah lain.
 
 ## claude-mem (aktif)
 
