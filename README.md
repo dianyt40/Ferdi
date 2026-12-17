@@ -9,6 +9,9 @@ Kumpulan toolkit/skill pihak ketiga yang disimpan di folder `vendor/`:
 | `vendor/ui-ux-pro-max-skill` | UI/UX Pro Max skill |
 | `vendor/ECC` | ECC |
 | `vendor/gstack` | gstack |
+| `vendor/andrej-karpathy-skills` | Andrej Karpathy skills |
+| `vendor/caveman` | caveman |
+| `vendor/claude-mem` | claude-mem (disimpan saja, belum diaktifkan) |
 
 Setiap folder adalah salinan utuh dari arsip ZIP aslinya. Lihat `README.md` /
 `INSTALL.md` di masing-masing folder untuk cara instalasinya.
@@ -23,6 +26,12 @@ Salinan dari `vendor/`, otomatis dimuat oleh Claude Code saat bekerja di repo in
 - **ECC (pilihan)**: `coding-standards`, `tdd-workflow`, `api-design`, `git-workflow`, `e2e-testing`,
   `frontend-patterns`, `backend-patterns`, `verification-loop`, `search-first`, `codebase-onboarding`,
   `python-patterns`, `typescript-patterns`, `react-patterns`, `database-migrations`, `docker-patterns`, `error-handling`
+- **karpathy**: `karpathy-guidelines`
+- **caveman** (hanya aktif kalau dipanggil): `caveman`, `caveman-commit`, `caveman-review`, `caveman-compress`,
+  `caveman-help`, `cavecrew` (dengan 3 agent di `.claude/agents/`), `investigate-first`, `surgical-patch`,
+  `safe-refactor`, `lean-build`, `verify-and-stop`, `migration`.
+  Hook bawaan caveman yang membuat setiap balasan selalu bergaya caveman **tidak** dipasang,
+  begitu juga `caveman-stats` yang membutuhkan hook itu. `caveman-compress` mengirim isi file ke penyedia model.
 
 ## gstack (otomatis terpasang)
 
@@ -41,5 +50,11 @@ Kalau versi yang sama sudah terpasang, langkah ini dilewati.
   seperti `rm -rf`/force-push, dan pembersih timeline). Matikan dengan `./setup --no-destructive-guard`
   atau lihat `vendor/gstack/docs/uninstall.md`.
 - Paket tambahan: `~/.claude/skills/gstack/setup --pack design` (atau `--pack full`).
+
+## claude-mem (belum diaktifkan)
+
+claude-mem adalah plugin penuh: hook di setiap event, worker di latar belakang, database memori
+di `~/.claude-mem`, dan opsi sinkron ke cmem.ai. Di sesi cloud, memorinya hilang setiap sesi berakhir
+kecuali memakai Cloud Sync. Lihat `vendor/claude-mem/README.md` untuk cara memasangnya.
 
 Untuk menambah skill lain: salin foldernya (yang berisi `SKILL.md`) ke `.claude/skills/`.
