@@ -1,4 +1,8 @@
 {
+  "env": {
+    "CLAUDE_MEM_TELEMETRY": "0",
+    "CLAUDE_MEM_ONLINE_OPTIN": "false"
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -11,5 +15,16 @@
         ]
       }
     ]
+  },
+  "extraKnownMarketplaces": {
+    "thedotmack": {
+      "source": {
+        "source": "directory",
+        "path": "./vendor/claude-mem"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "claude-mem@thedotmack": true
   }
 }
