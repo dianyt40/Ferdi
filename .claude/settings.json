@@ -1,7 +1,8 @@
 {
   "env": {
     "CLAUDE_MEM_TELEMETRY": "0",
-    "CLAUDE_MEM_ONLINE_OPTIN": "false"
+    "CLAUDE_MEM_ONLINE_OPTIN": "false",
+    "PYTHONDONTWRITEBYTECODE": "1"
   },
   "hooks": {
     "SessionStart": [

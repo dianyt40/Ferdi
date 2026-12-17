@@ -1,2 +1,5 @@
 # ralph-loop state (per session)
 .claude/ralph-loop.local.md
+# Python bytecode written by hook scripts
+__pycache__/
+*.pyc
