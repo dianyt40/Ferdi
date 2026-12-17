@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "claude-mem": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "-e",
+        "require(require('path').resolve(process.env.CLAUDE_PROJECT_DIR||process.cwd(),'vendor/claude-mem/plugin/scripts/mcp-server.cjs'))"
+      ],
+      "env": {
+        "CLAUDE_MEM_TELEMETRY": "0"
+      }
+    }
+  }
+}

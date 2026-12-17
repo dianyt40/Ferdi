@@ -11,7 +11,7 @@ Kumpulan toolkit/skill pihak ketiga yang disimpan di folder `vendor/`:
 | `vendor/gstack` | gstack |
 | `vendor/andrej-karpathy-skills` | Andrej Karpathy skills |
 | `vendor/caveman` | caveman |
-| `vendor/claude-mem` | claude-mem (disimpan saja, belum diaktifkan) |
+| `vendor/claude-mem` | claude-mem |
 
 Setiap folder adalah salinan utuh dari arsip ZIP aslinya. Lihat `README.md` /
 `INSTALL.md` di masing-masing folder untuk cara instalasinya.
@@ -51,10 +51,20 @@ Kalau versi yang sama sudah terpasang, langkah ini dilewati.
   atau lihat `vendor/gstack/docs/uninstall.md`.
 - Paket tambahan: `~/.claude/skills/gstack/setup --pack design` (atau `--pack full`).
 
-## claude-mem (belum diaktifkan)
+## claude-mem (aktif)
 
-claude-mem adalah plugin penuh: hook di setiap event, worker di latar belakang, database memori
-di `~/.claude-mem`, dan opsi sinkron ke cmem.ai. Di sesi cloud, memorinya hilang setiap sesi berakhir
-kecuali memakai Cloud Sync. Lihat `vendor/claude-mem/README.md` untuk cara memasangnya.
+Memori lintas sesi: aktivitas di sesi direkam, diringkas oleh Claude (model haiku, memakai
+kuota paket Claude Anda), lalu disuntikkan sebagai konteks saat sesi berikutnya dibuka.
+
+- `scripts/install-claude-mem.sh` (hook `SessionStart`) menyalin `vendor/claude-mem/plugin` ke
+  `~/.claude/plugins/marketplaces/thedotmack/plugin`, memasang launcher `~/.local/bin/claude-mem`,
+  menjalankan worker (port 37700), lalu menyuntikkan memori. Log: `~/.claude/claude-mem-install.log`.
+- Hook lain (prompt, pemakaian tool, stop, akhir sesi) terdaftar di `.claude/settings.json`.
+- Tool pencarian memori lewat MCP server `claude-mem` di `.mcp.json`, plus skill `mem-search`.
+- Telemetri dimatikan (`CLAUDE_MEM_TELEMETRY=0`), tanpa akun cmem.ai (`CLAUDE_MEM_ONLINE_OPTIN=false`).
+- Data memori disimpan di `~/.claude-mem`. **Di sesi cloud, data ini hilang saat sesi berakhir**,
+  jadi memori hanya bertahan di dalam satu sesi. Di komputer sendiri, memori tetap tersimpan.
+- Dipasang langsung, bukan lewat sistem plugin Claude Code, karena sesi cloud tidak memasang
+  plugin dari project settings secara otomatis.
 
 Untuk menambah skill lain: salin foldernya (yang berisi `SKILL.md`) ke `.claude/skills/`.
